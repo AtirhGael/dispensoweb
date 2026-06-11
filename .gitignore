@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.vercel
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+*.exe
+
+# Large installer binaries — uploaded manually on deploy
+public/downloads/
+release/
