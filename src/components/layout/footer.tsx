@@ -82,7 +82,11 @@ export function Footer() {
         {/* Subline */}
         <div className="mt-12 sm:mt-14 pt-8 border-t border-ink-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-500">
           <p>
-            © {new Date().getFullYear()} Dispenso. Built in Douala for pharmacies and hospitals that can&rsquo;t afford a bad day.
+            © {new Date().getFullYear()} Dispenso, by{' '}
+            <a className="text-ink-300 hover:text-white underline-offset-4 hover:underline" href="https://velloragroup.tech/">
+              Vellora Group
+            </a>
+            . Built in Cameroon for pharmacies and hospitals that can&rsquo;t afford a bad day.
           </p>
           <p>
             Questions? Write to{' '}
