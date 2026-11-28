@@ -73,7 +73,7 @@ export default function AboutPage() {
             Where we are
           </h2>
           <p className="mt-4 text-[16px] text-ink-700 leading-relaxed">
-            Headquartered in Douala, Cameroon. Piloting with community
+            Built by Vellora Group in Bamenda, Cameroon. Piloting with community
             pharmacies in the Littoral region. Building for the rest of West
             and Central Africa, then anywhere else with a network that lies
             about being available.

@@ -61,7 +61,7 @@ export default function ContactPage() {
               Talk to a human.
             </h1>
             <p className="mt-5 text-lg text-ink-600 leading-relaxed max-w-md">
-              We&rsquo;re a small team in Douala. You won&rsquo;t reach a chatbot or a
+              We&rsquo;re a small team in Bamenda, Cameroon. You won&rsquo;t reach a chatbot or a
               first-line ticket triager. Expect a reply within one business day.
             </p>
           </Reveal>
