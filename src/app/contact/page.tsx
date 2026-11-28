@@ -9,35 +9,45 @@ import { Send, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /**
- * Contact — a single form, no spam. We don't ship a "Choose a department"
- * picker because we don't have departments. The form posts to a backend
- * route (placeholder) and shows a success state in place.
- *
- * No metadata export here because this is a client component — Next 15
- * supports that but eslint warns; we set metadata via parent layout if needed.
+ * Contact — a single form, no spam. There is no backend: on submit the form
+ * opens WhatsApp (the Vellora Group sales line) with the message pre-filled,
+ * and offers the same message by email as a fallback. Nothing is stored on
+ * this website.
  */
-export default function ContactPage() {
-  const [submitted, setSubmitted] = React.useState(false);
-  const [submitting, setSubmitting] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+const WHATSAPP_NUMBER = '237650292489';
+const CONTACT_EMAIL = 'contact@velloragroup.tech';
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+type Sent = { whatsappUrl: string; mailtoUrl: string };
+
+function buildMessage(form: FormData, subject: string | null) {
+  const get = (key: string) => String(form.get(key) ?? '').trim();
+  const lines = [
+    'Hello, I am writing about Dispenso.',
+    subject === 'pricing' ? 'Subject: pricing / quote' : null,
+    '',
+    `Name: ${get('name')}`,
+    `Email: ${get('email')}`,
+    get('pharmacy') ? `Pharmacy / organisation: ${get('pharmacy')}` : null,
+    get('role') ? `Role: ${get('role')}` : null,
+    '',
+    get('message'),
+  ].filter((line) => line !== null);
+  return lines.join('\n').trim();
+}
+
+export default function ContactPage() {
+  const [sent, setSent] = React.useState<Sent | null>(null);
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError(null);
-    setSubmitting(true);
-    const formData = new FormData(e.currentTarget);
-    try {
-      // Endpoint will live on the backend once we expose it; for now we
-      // just simulate the network round-trip so the UX can be reviewed.
-      // Replace with: await fetch('/api/v1/contact', { method: 'POST', body: formData })
-      await new Promise((r) => setTimeout(r, 700));
-      const _payload = Object.fromEntries(formData.entries());
-      setSubmitted(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
-    } finally {
-      setSubmitting(false);
-    }
+    const subject = new URLSearchParams(window.location.search).get('subject');
+    const text = buildMessage(new FormData(e.currentTarget), subject);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const mailSubject = subject === 'pricing' ? 'Dispenso quote request' : 'Dispenso enquiry';
+    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(text)}`;
+    // Opened straight from the submit click so pop-up blockers allow it.
+    window.open(whatsappUrl, '_blank', 'noopener');
+    setSent({ whatsappUrl, mailtoUrl });
   }
 
   return (
@@ -91,19 +101,32 @@ contact@velloragroup.tech
         <div className="lg:col-span-7">
           <Reveal>
             <div className="card p-8 md:p-10">
-              {submitted ? (
+              {sent ? (
                 <div className="text-center py-12">
                   <CheckCircle2 className="h-10 w-10 text-brand-500 mx-auto" />
                   <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink-900">
-                    Got it — we&rsquo;ll reply within a day.
+                    Press send in WhatsApp to reach us.
                   </h2>
                   <p className="mt-3 text-[15px] text-ink-600 max-w-md mx-auto leading-relaxed">
-                    A real person reads every message. If it&rsquo;s urgent, write to{' '}
-                    <a className="text-ink-900 underline-offset-4 hover:underline" href="mailto:contact@velloragroup.tech">
-                      contact@velloragroup.tech
-                    </a>{' '}
-                    so it surfaces faster than a contact form.
+                    Your message is ready in WhatsApp. It reaches us once you press send there,
+                    and we reply within one business day.
                   </p>
+                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <a
+                      href={sent.whatsappUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex h-11 items-center rounded-lg bg-ink-900 px-5 text-[14px] font-medium text-white hover:bg-ink-800"
+                    >
+                      Open WhatsApp again
+                    </a>
+                    <a
+                      href={sent.mailtoUrl}
+                      className="inline-flex h-11 items-center rounded-lg px-5 text-[14px] font-medium text-ink-900 ring-1 ring-ink-200 hover:ring-ink-400"
+                    >
+                      Send by email instead
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -115,24 +138,18 @@ contact@velloragroup.tech
                   <Field name="role"     label="Your role"  placeholder="Pharmacist, Owner, IT Lead…" />
                   <TextArea name="message" label="What's on your mind?" rows={5} required />
 
-                  {error && (
-                    <div className="text-sm text-destructive bg-red-50 border border-red-200 rounded-md p-3">
-                      {error}
-                    </div>
-                  )}
-
                   <Button
                     type="submit"
                     size="lg"
                     variant="primary"
                     iconRight={<Send className="h-4 w-4" />}
                     className="w-full sm:w-auto"
-                    disabled={submitting}
                   >
-                    {submitting ? 'Sending…' : 'Send message'}
+                    Send on WhatsApp
                   </Button>
 
                   <p className="text-[11px] text-ink-500 leading-relaxed">
+                    Opens WhatsApp with your message ready to send to +237 650 29 24 89.
                     We use your details only to reply. No marketing emails, no
                     third-party tracking, no list rental — ever.
                   </p>
