@@ -29,7 +29,7 @@ const COLS: { heading: string; links: { href: string; label: string; external?: 
       { href: '/contact?subject=demo',    label: 'Book a demo' },
       { href: '/contact?subject=sales',   label: 'Talk to sales' },
       { href: '/contact?subject=support', label: 'Get support' },
-      { href: 'mailto:hello@getdispenso.com', label: 'hello@getdispenso.com', external: true },
+      { href: 'mailto:contact@velloragroup.tech', label: 'contact@velloragroup.tech', external: true },
     ],
   },
 ];
@@ -86,8 +86,8 @@ export function Footer() {
           </p>
           <p>
             Questions? Write to{' '}
-            <a className="text-ink-300 hover:text-white" href="mailto:hello@getdispenso.com">
-              hello@getdispenso.com
+            <a className="text-ink-300 hover:text-white" href="mailto:contact@velloragroup.tech">
+              contact@velloragroup.tech
             </a>
           </p>
         </div>

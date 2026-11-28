@@ -30,8 +30,8 @@ export function FAQ() {
           <p className="mt-4 text-[15px] text-ink-500 leading-relaxed max-w-xl">
             If yours isn&rsquo;t here, the deployment guide in the repo is the most
             detailed source. Or write to{' '}
-            <a className="text-ink-900 font-medium underline-offset-4 hover:underline" href="mailto:hello@getdispenso.com">
-              hello@getdispenso.com
+            <a className="text-ink-900 font-medium underline-offset-4 hover:underline" href="mailto:contact@velloragroup.tech">
+              contact@velloragroup.tech
             </a>
             .
           </p>

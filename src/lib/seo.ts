@@ -7,14 +7,23 @@ import type { Metadata } from 'next';
  * If you change the marketing copy, change it here ONCE.
  */
 
+/**
+ * The address Google is told is this site's main version (canonical tags,
+ * robots.txt, sitemap.xml, Open Graph). It must be a domain that resolves:
+ * getdispenso.com is not registered, so it must not be used here.
+ * When Dispenso gets its own domain, set NEXT_PUBLIC_SITE_URL in Vercel (and
+ * redirect dispensoweb.vercel.app to it) instead of editing this file.
+ */
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://dispensoweb.vercel.app').replace(/\/$/, '');
+
 export const SITE = {
   name: 'Dispenso',
-  domain: 'getdispenso.com',
-  url: 'https://getdispenso.com',
+  domain: new URL(SITE_URL).host,
+  url: SITE_URL,
   description:
     'Dispenso is the premium operating system for African pharmacies and hospitals — an offline-first point of sale, batch and expiry tracking, hospital cash office, real-time revenue dashboard and tamper-proof audit log, all on one desktop app that keeps working when the internet doesn’t.',
   twitter: '@getdispenso',
-  contactEmail: 'hello@getdispenso.com',
+  contactEmail: 'contact@velloragroup.tech',
   keywords: [
     'pharmacy management software',
     'pharmacy POS Africa',

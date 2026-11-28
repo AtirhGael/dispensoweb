@@ -61,27 +61,27 @@ export default function ContactPage() {
               <div className="text-eyebrow uppercase text-ink-500">Email</div>
               <a
                 className="mt-1 inline-block font-medium text-ink-900 underline-offset-4 hover:underline"
-                href="mailto:hello@getdispenso.com"
+                href="mailto:contact@velloragroup.tech"
               >
-                hello@getdispenso.com
+                contact@velloragroup.tech
               </a>
             </div>
             <div>
               <div className="text-eyebrow uppercase text-ink-500">Sales</div>
               <a
                 className="mt-1 inline-block font-medium text-ink-900 underline-offset-4 hover:underline"
-                href="mailto:sales@getdispenso.com"
+                href="mailto:contact@velloragroup.tech"
               >
-sales@getdispenso.com
+contact@velloragroup.tech
               </a>
             </div>
             <div>
               <div className="text-eyebrow uppercase text-ink-500">Security disclosures</div>
               <a
                 className="mt-1 inline-block font-medium text-ink-900 underline-offset-4 hover:underline"
-                href="mailto:security@getdispenso.com"
+                href="mailto:contact@velloragroup.tech"
               >
-security@getdispenso.com
+contact@velloragroup.tech
               </a>
             </div>
           </Reveal>
@@ -99,8 +99,8 @@ security@getdispenso.com
                   </h2>
                   <p className="mt-3 text-[15px] text-ink-600 max-w-md mx-auto leading-relaxed">
                     A real person reads every message. If it&rsquo;s urgent, write to{' '}
-                    <a className="text-ink-900 underline-offset-4 hover:underline" href="mailto:hello@getdispenso.com">
-                      hello@getdispenso.com
+                    <a className="text-ink-900 underline-offset-4 hover:underline" href="mailto:contact@velloragroup.tech">
+                      contact@velloragroup.tech
                     </a>{' '}
                     so it surfaces faster than a contact form.
                   </p>
